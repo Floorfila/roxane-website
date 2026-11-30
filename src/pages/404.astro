@@ -1,0 +1,47 @@
+---
+// Page servie par Netlify pour toute adresse inconnue (avec le code 404) : au lieu de la page
+// générique de l'hébergeur, le logo Eterna et un lien vers l'accueil FR et EN.
+// Pas dans le plan du site, et noindex : elle n'a pas à apparaître dans Google.
+import '../styles/site.css';
+import logo from '../assets/eterna-logo.svg?raw';
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#160910" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Page introuvable · Page not found | Eterna</title>
+  </head>
+  <body>
+    <main class="hero">
+      <div class="hero-content">
+        <a href="/" class="hero-brand" aria-label="Eterna — accueil"><Fragment set:html={logo} /></a>
+        <h1 class="hero-specialty">Page introuvable<br /><span lang="en">Page not found</span></h1>
+        <p class="nf-links">
+          <a href="/">Retour à l'accueil</a>
+          <span aria-hidden="true">·</span>
+          <a href="/en/" hreflang="en" lang="en">Back to home</a>
+        </p>
+      </div>
+    </main>
+  </body>
+</html>
+
+<style>
+  .hero-brand { display: block; }
+  .nf-links {
+    margin-top: 2.4rem;
+    display: flex; gap: 1rem; align-items: center; justify-content: center; flex-wrap: wrap;
+    font-family: var(--mono);
+    font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--sand);
+  }
+  .nf-links a { color: var(--linen); text-underline-offset: 0.35em; }
+  .nf-links a:hover { color: var(--sand); }
+</style>

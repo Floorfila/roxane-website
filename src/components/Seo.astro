@@ -76,6 +76,17 @@ const jsonLd = {
       address: { '@type': 'PostalAddress', addressRegion: "Provence-Alpes-Côte d'Azur", addressCountry: 'FR' },
       areaServed,
       knowsLanguage: ['fr', 'en'],
+      // Comment joindre Eterna : le formulaire de la page, en français ou en anglais.
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: fr ? 'Réservations' : 'Bookings',
+        url: `${url}#contact`,
+        availableLanguage: ['French', 'English'],
+        areaServed: ['MC', 'FR', 'IT'],
+      },
+      knowsAbout: fr
+        ? ['Photographie de mariage', 'Photographie de couple', 'Photographie de famille', 'Reportage documentaire']
+        : ['Wedding photography', 'Couple photography', 'Family photography', 'Documentary photography'],
       founder: {
         '@type': 'Person', '@id': `${site}/#roxane`, name: 'Roxane',
         jobTitle: fr ? 'Photographe' : 'Photographer', knowsLanguage: ['fr', 'en'],
