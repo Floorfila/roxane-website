@@ -1,0 +1,19 @@
+---
+// Page affichée après l'envoi du formulaire (action du formulaire de l'accueil). Hors plan du site, noindex.
+import Base from '../layouts/Base.astro';
+---
+
+<Base lang="fr" path="/merci/" alternates={{ fr: '/merci/', en: '/en/thank-you/' }}
+  title="Merci | Eterna" description="Votre demande est bien arrivée." noindex solidNav>
+  <main class="section merci">
+    <p class="presta-kicker">Demande envoyée</p>
+    <h1 class="title">Merci</h1>
+    <p>Votre message est bien arrivé. Je vous réponds très vite, personnellement.</p>
+    <p class="contact-ig">
+      En attendant, retrouvez-moi sur
+      <a href="https://www.instagram.com/eterna.art.photography/" target="_blank" rel="noopener noreferrer">@eterna.art.photography</a>
+    </p>
+    <p class="about-sign">À très vite,<br />Roxane</p>
+    <a href="/#portfolio" class="btn btn--outline">Revoir les galeries</a>
+  </main>
+</Base>

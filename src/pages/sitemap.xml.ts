@@ -1,8 +1,11 @@
 // Plan du site pour les moteurs de recherche : chaque page avec ses versions FR et EN.
-// Ajouter ici toute nouvelle page.
+// Ajouter ici toute nouvelle page (les galeries s'ajoutent seules depuis src/data/galeries.ts).
+import { galeries } from '../data/galeries';
+
 const site = 'https://eterna-photo.com';
 const pages: { fr: string; en: string }[] = [
   { fr: '/', en: '/en/' },
+  ...galeries.map((g) => ({ fr: `/galeries/${g.slug}/`, en: `/en/galleries/${g.slug}/` })),
 ];
 
 export function GET() {

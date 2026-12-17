@@ -11,7 +11,7 @@ interface Props { galerie: Galerie; lang: 'fr' | 'en'; }
 const { galerie: g, lang } = Astro.props;
 const fr = lang === 'fr';
 const home = fr ? '/' : '/en/';
-const cat = categories[g.categorie][lang].toLowerCase();
+const cat = categories[g.categorie][lang].toLowerCase();   // aussi la valeur du formulaire (couple, famille / family, solo)
 const n = g.photos.length;
 const t = fr
   ? { title: `${g.nom} — séance ${cat} | Eterna`,
@@ -61,7 +61,7 @@ const autres = [1, 2, 3].map((k) => galeries[(i0 + k) % galeries.length]);
       <h2 class="title">{t.ctaTitle}</h2>
       <p class="gal-cta-text">{t.ctaText}</p>
       <p class="gal-cta-prix">{prixHeure(lang)}</p>
-      <a href={`${home}?seance=${g.categorie}#contact`} class="btn">{t.book}</a>
+      <a href={`${home}?seance=${cat}#contact`} class="btn">{t.book}</a>
     </section>
 
     <section class="gal-more">

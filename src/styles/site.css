@@ -129,12 +129,6 @@ svg { display: block; }
   overflow: hidden;
   background: var(--violet);
 }
-.hero-img {
-  position: absolute; inset: 0;
-  background: var(--violet);
-  background-size: cover;
-  background-position: center;
-}
 .hero-overlay {
   position: absolute; inset: 0;
   background: radial-gradient(ellipse at center, rgba(113, 91, 110, 0.16) 0%, transparent 65%);
@@ -166,6 +160,37 @@ svg { display: block; }
   letter-spacing: 0.26em; text-transform: uppercase;
   color: rgba(234, 227, 210, 0.55);
 }
+
+/* Haut de page en photos : une seule sur téléphone, trois côte à côte sur ordinateur (la 1re au centre) */
+.hero-photos {
+  position: absolute; inset: 0;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+}
+.hero-photos picture { display: block; min-height: 0; }
+.hero-photos picture:nth-child(1) { order: 2; }
+.hero-photos picture:nth-child(2) { order: 1; }
+.hero-photos picture:nth-child(3) { order: 3; }
+.hero-photos img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero--photos .hero-overlay {
+  background: linear-gradient(180deg, rgba(22, 9, 16, 0.55) 0%, rgba(22, 9, 16, 0.32) 45%, rgba(22, 9, 16, 0.62) 100%);
+}
+.hero--photos .hero-specialty { color: rgba(234, 227, 210, 0.85); }
+@media (max-width: 760px) {
+  .hero-photos { grid-template-columns: 1fr; }
+  .hero-photos picture:not(:first-child) { display: none; }
+}
+.hero-actions {
+  margin-top: 2.6rem;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 1.2rem 2rem;
+}
+.hero-link {
+  font-family: var(--mono); font-size: 0.85rem;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--linen); text-decoration: none;
+  border-bottom: 1px solid rgba(234, 227, 210, 0.5); padding-bottom: 2px;
+}
+.hero-link:hover { border-bottom-color: var(--linen); }
 
 /* ── SECTIONS ── */
 .section {
@@ -204,6 +229,8 @@ svg { display: block; }
 .btn:hover { background: transparent; color: var(--bordeaux); }
 .btn--outline { background: transparent; color: var(--bordeaux); }
 .btn--outline:hover { background: var(--bordeaux); color: var(--linen); }
+.btn--light { background: var(--linen); border-color: var(--linen); color: var(--violet); }
+.btn--light:hover { background: transparent; color: var(--linen); }
 
 /* Bouton « Réserver » du menu : toujours visible, y compris sur téléphone */
 .nav-logo { margin-right: auto; }
@@ -308,12 +335,36 @@ body:has(.nav-mobile.open) .nav-cta { visibility: hidden; }
 .lb-close { top: 0.25rem; right: 0.25rem; }
 body:has(.lb[open]) { overflow: hidden; }
 
-/* ── PRESTATIONS ── bande Beige Sand, cartes Soft Linen */
-#prestations, #services { background: var(--sand); }
-.presta-grid {
+/* ── TARIFS ── bande Beige Sand : les trois séances à gauche, le tarif unique dans une carte Soft Linen */
+#tarifs, #pricing { background: var(--sand); }
+.tarif-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2rem;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 4rem;
+  align-items: start;
+}
+.tarif-cats { display: flex; flex-direction: column; gap: 2.6rem; padding-top: 1rem; }
+.tarif-cat .presta-desc { color: var(--ink); }
+.tarif-prix {
+  font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 300;
+  letter-spacing: 0.04em; line-height: 1.2;
+}
+.tarif-card .btn { align-self: flex-start; margin-top: 0.5rem; }
+.etapes {
+  list-style: none; counter-reset: etape;
+  display: flex; flex-direction: column; gap: 0.45rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+}
+.etapes li {
+  counter-increment: etape;
+  position: relative; padding-left: 1.6rem;
+  font-family: var(--mono); font-size: 0.95rem; color: var(--ink);
+}
+.etapes li::before {
+  content: counter(etape);
+  position: absolute; left: 0;
+  color: var(--bordeaux); font-size: 0.85rem;
 }
 .presta-card {
   background: var(--linen);
@@ -362,11 +413,6 @@ body:has(.lb[open]) { overflow: hidden; }
   color: var(--bordeaux);
   padding-top: 0.25rem;
 }
-.presta-price {
-  font-size: 1rem; font-weight: 400;
-  letter-spacing: 0.06em;
-  color: var(--ink); margin-top: auto;
-}
 .presta-price-note {
   display: block;
   font-family: var(--mono);
@@ -374,26 +420,6 @@ body:has(.lb[open]) { overflow: hidden; }
   letter-spacing: 0.01em;
   color: var(--muted); margin-top: 0.25rem;
 }
-/* Formules couple : durée et nombre de photos à gauche, prix à droite */
-.presta-offers {
-  margin-top: auto;
-  display: flex; flex-direction: column; gap: 0.75rem;
-}
-.presta-formule {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-  padding-top: 0.6rem;
-  border-top: 1px solid var(--border);
-  font-size: 1rem; font-weight: 400;
-  letter-spacing: 0.06em; color: var(--ink);
-}
-.presta-formule-detail {
-  display: block;
-  font-family: var(--mono);
-  font-size: 0.85rem; font-weight: 400;
-  letter-spacing: 0.01em;
-  color: var(--muted);
-}
-.presta-formule-price { white-space: nowrap; }
 
 /* ── ABOUT ── */
 .about-grid {
@@ -483,6 +509,7 @@ form input:focus, form select:focus, form textarea:focus {
   border-bottom-color: var(--bordeaux);
 }
 form select { -webkit-appearance: none; appearance: none; cursor: pointer; }
+.field-opt { margin-left: 0.4rem; text-transform: none; letter-spacing: 0.04em; opacity: 0.75; }
 form textarea { resize: vertical; }
 form ::placeholder { color: rgba(113, 91, 110, 0.55); }
 form button { align-self: flex-start; }
@@ -501,6 +528,16 @@ form button { align-self: flex-start; }
   transition: border-color 0.2s;
 }
 .contact-ig a:hover { border-bottom-color: var(--bordeaux); }
+
+/* ── PAGE MERCI ── après l'envoi du formulaire */
+.merci {
+  min-height: 80svh; padding-top: 10rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
+  text-align: center;
+}
+.merci .presta-kicker { text-transform: uppercase; }
+.merci p { color: var(--muted); }
+.merci .about-sign { font-family: var(--script); font-size: 1.7rem; line-height: 1.35; color: var(--ink); margin: 1rem 0; }
 
 /* ── FOOTER ── fond Night Bordeaux, logo Beige Sand */
 .footer {
@@ -607,7 +644,7 @@ form button { align-self: flex-start; }
   .cartes > .carte:last-child:nth-child(3n + 1) { grid-column: auto; }
   .cartes > .carte:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 0.45rem); }
   .gal { padding: 7.5rem 2rem 0; }
-  .presta-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+  .tarif-grid { grid-template-columns: 1fr; gap: 2.5rem; }
   .presta-card { padding: 2.25rem 1.75rem; }
   .about-grid { grid-template-columns: 1fr; gap: 3rem; }
   .footer { padding: 3rem 2rem 2rem; }
