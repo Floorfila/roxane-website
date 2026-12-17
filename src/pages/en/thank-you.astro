@@ -1,0 +1,19 @@
+---
+// Page shown after the form is sent (action of the English home page form). Not in the sitemap, noindex.
+import Base from '../../layouts/Base.astro';
+---
+
+<Base lang="en" path="/en/thank-you/" alternates={{ fr: '/merci/', en: '/en/thank-you/' }}
+  title="Thank you | Eterna" description="Your request has arrived." noindex solidNav>
+  <main class="section merci">
+    <p class="presta-kicker">Request sent</p>
+    <h1 class="title">Thank you</h1>
+    <p>Your message has arrived. I'll get back to you very soon, personally.</p>
+    <p class="contact-ig">
+      In the meantime, find me on
+      <a href="https://www.instagram.com/eterna.art.photography/" target="_blank" rel="noopener noreferrer">@eterna.art.photography</a>
+    </p>
+    <p class="about-sign">See you soon,<br />Roxane</p>
+    <a href="/en/#portfolio" class="btn btn--outline">Back to the galleries</a>
+  </main>
+</Base>

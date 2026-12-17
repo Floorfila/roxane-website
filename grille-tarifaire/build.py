@@ -14,7 +14,7 @@ HERE = ROOT / "grille-tarifaire"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 PORT = 4340
 
-DEPLACEMENT = "Le déplacement, offert jusqu'à 40 km"
+DEPLACEMENT = "Le déplacement, offert jusqu'à 40 km, puis 0,60 € le km"
 
 
 def render_html():
@@ -36,15 +36,15 @@ def main():
     common = [CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--virtual-time-budget=3000"]
     try:
         subprocess.run(common + ["--window-size=1080,1920", "--force-device-scale-factor=2",
-                                 f"--screenshot={HERE / 'eterna-tarifs-2026.png'}", url],
+                                 f"--screenshot={HERE / 'eterna-tarifs-2027.png'}", url],
                        check=True, capture_output=True)
         subprocess.run(common + ["--no-pdf-header-footer",
-                                 f"--print-to-pdf={HERE / 'eterna-tarifs-2026.pdf'}", url],
+                                 f"--print-to-pdf={HERE / 'eterna-tarifs-2027.pdf'}", url],
                        check=True, capture_output=True)
     finally:
         server.shutdown()
     (HERE / "build.html").unlink()
-    print("ok:", HERE / "eterna-tarifs-2026.png", HERE / "eterna-tarifs-2026.pdf")
+    print("ok:", HERE / "eterna-tarifs-2027.png", HERE / "eterna-tarifs-2027.pdf")
 
 
 if __name__ == "__main__":

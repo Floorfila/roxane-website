@@ -1,199 +1,97 @@
 ---
-import '../styles/site.css';
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import CarteGalerie from '../components/CarteGalerie.astro';
 import logo from '../assets/eterna-logo.svg?raw';
-import wordmark from '../assets/eterna-wordmark.svg?raw';
 import logomark from '../assets/eterna-logomark.svg?raw';
-import Seo from '../components/Seo.astro';
+import { galeries, heroPhotos } from '../data/galeries';
+import { prixHeure, tarifStudio, photosParHeure, delaiSemaines, kmOfferts, prixKm } from '../data/tarifs';
 const brand = "Eterna";
 const tagline = "Quietly observe what matters most";
 ---
 
-<!doctype html>
-<html lang="fr">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#160910" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="generator" content={Astro.generator} />
-    <Seo
-      lang="fr"
-      path="/"
-      alternates={{ fr: '/', en: '/en/' }}
-      title="Photographe mariage Monaco, Nice & Menton | Eterna"
-      description="Roxane, photographe de mariage, couple et famille à Monaco, Nice, Menton et sur la Côte d'Azur. Reportage documentaire et discret. Mariage dès 2 200 €."
-    />
-    <link rel="preload" href="/fonts/Poppins-Light.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/Lekton-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  </head>
-  <body>
+<Base
+  lang="fr"
+  path="/"
+  alternates={{ fr: '/', en: '/en/' }}
+  title="Photographe couple et famille Monaco, Nice & Menton | Eterna"
+  description="Roxane, photographe de couple, de famille et de portrait à Monaco, Nice, Menton et sur la Côte d'Azur. Photographie documentaire et discrète, inspirée de la pellicule."
+>
 
-    <!-- NAV -->
-    <header class="nav" id="nav">
-      <a href="/" class="nav-logo" aria-label="Eterna — accueil"><Fragment set:html={wordmark} /></a>
-      <div class="nav-right">
-        <nav>
-          <a href="#portfolio">Portfolio</a>
-          <a href="#prestations">Prestations</a>
-          <a href="#about">À propos</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <div class="lang-switch" role="group" aria-label="Langue">
-          <span class="lang-link lang-active" aria-current="true">FR</span>
-          <span class="lang-dot" aria-hidden="true">·</span>
-          <a href="/en/" class="lang-link" hreflang="en" lang="en">EN</a>
-        </div>
+    <!-- HERO : photos verticales (une sur téléphone, trois sur ordinateur) -->
+    <section class="hero hero--photos" aria-label="Introduction">
+      <div class="hero-photos" aria-hidden="true">
+        {heroPhotos.map((p, i) => (
+          <Picture src={p} formats={['avif', 'webp']} widths={[480, 760, 1080]}
+            sizes="(max-width: 760px) 100vw, 34vw" alt=""
+            loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />
+        ))}
       </div>
-      <button class="nav-mobile-btn" id="mobile-btn" aria-label="Ouvrir le menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </header>
-
-    <!-- MENU MOBILE -->
-    <div class="nav-mobile" id="mobile-menu" aria-hidden="true" inert>
-      <span class="nav-mobile-mark" aria-hidden="true"><Fragment set:html={logomark} /></span>
-      <nav class="mobile-links">
-        <a href="#portfolio">Portfolio</a>
-        <a href="#prestations">Prestations</a>
-        <a href="#about">À propos</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="mobile-lang">
-        <span class="lang-link lang-active">FR</span>
-        <span class="lang-dot" aria-hidden="true">·</span>
-        <a href="/en/" class="lang-link" hreflang="en" lang="en">EN</a>
-      </div>
-    </div>
-
-    <!-- HERO -->
-    <section class="hero" aria-label="Introduction">
-      <div class="hero-img" aria-hidden="true"></div>
       <div class="hero-overlay" aria-hidden="true"></div>
       <div class="hero-content">
         <div class="hero-brand"><span class="sr-only">{brand}. {tagline}.</span><Fragment set:html={logo} /></div>
         <p class="hero-byline">by Roxane</p>
-        <h1 class="hero-specialty">Photographie de mariage, couple et famille<br />Monaco · Nice · Menton · Côte d'Azur</h1>
+        <h1 class="hero-specialty">Photographie de couple, famille et portrait<br />Monaco · Nice · Menton · Côte d'Azur</h1>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn--light">Réserver une séance</a>
+          <a href="#portfolio" class="hero-link">Voir les galeries</a>
+        </div>
       </div>
     </section>
 
-    <!-- PORTFOLIO -->
+    <!-- GALERIES -->
     <section class="section" id="portfolio">
       <div class="section-head">
-        <h2 class="title">Portfolio</h2>
+        <h2 class="title">Galeries</h2>
+        <p class="subtitle">Quelques séances récentes. Ouvrez-en une pour voir toute l'histoire.</p>
       </div>
-      <div class="gallery">
-        {Array.from({ length: 9 }).map((_, i) => (
-          <div class="gallery-item">
-            <div class={`gallery-ph gallery-ph-${i + 1}`}><Fragment set:html={logomark} /></div>
-          </div>
-        ))}
+      <div class="cartes">
+        {galeries.map((g) => <CarteGalerie galerie={g} lang="fr" />)}
       </div>
     </section>
 
-    <!-- PRESTATIONS -->
-    <section class="section" id="prestations">
+    <!-- TARIFS -->
+    <section class="section" id="tarifs">
       <div class="section-head">
-        <h2 class="title">Prestations</h2>
+        <h2 class="title">Tarifs</h2>
       </div>
-      <div class="presta-grid">
+      <div class="tarif-grid">
 
-        <article class="presta-card">
-          <h3 class="presta-title"><span class="presta-kicker">Couple</span>À deux</h3>
-          <p class="presta-desc">
-            Je capture votre moment à deux&nbsp;;<br />
-            votre complicité, votre amour, dans un lieu qui vous ressemble.
-          </p>
-          <p class="presta-section-label">Expérience</p>
-          <ul class="presta-includes">
-            <li>Prise de contact via le formulaire</li>
-            <li>Échange sur WhatsApp</li>
-            <li>Visio rapide pour poser l'intention</li>
-            <li>Puis préparation libre selon vos envies</li>
-          </ul>
-          <p class="presta-section-label">La séance</p>
-          <ul class="presta-includes">
-            <li>Dans un lieu réel&nbsp;: café, appartement, train, etc.</li>
-          </ul>
+        <div class="tarif-cats">
+          <article class="tarif-cat">
+            <h3 class="presta-title"><span class="presta-kicker">Couple</span>À deux</h3>
+            <p class="presta-desc">Je capture votre moment à deux&nbsp;;<br />votre complicité, votre amour, dans un lieu qui vous ressemble.</p>
+          </article>
+          <article class="tarif-cat">
+            <h3 class="presta-title"><span class="presta-kicker">Famille</span>Les vôtres</h3>
+            <p class="presta-desc">Je capture votre famille telle qu'elle est&nbsp;;<br />les rires, le désordre, la tendresse.</p>
+          </article>
+          <article class="tarif-cat">
+            <h3 class="presta-title"><span class="presta-kicker">Solo</span>À vous</h3>
+            <p class="presta-desc">Je capture qui vous êtes&nbsp;;<br />un regard, une lumière, un moment rien qu'à vous.</p>
+          </article>
+        </div>
+
+        <div class="presta-card tarif-card">
+          <p class="presta-section-label">Un seul tarif</p>
+          <p class="tarif-prix">{prixHeure('fr')}</p>
+          <p class="presta-price-note">Couple, famille ou solo&nbsp;: le même prix.<br />En studio&nbsp;: {tarifStudio}&nbsp;€ de l'heure, location du studio comprise.</p>
           <p class="presta-section-label">Ce que vous recevez</p>
           <ul class="presta-includes">
-            <li>Fichiers en haute résolution, sur une galerie privée</li>
+            <li>{photosParHeure} photos par heure de séance, en haute résolution</li>
+            <li>Livrées sous {delaiSemaines} semaines, sur une galerie privée</li>
+            <li>Déplacement offert jusqu'à {kmOfferts}&nbsp;km, puis {prixKm.toFixed(2).replace('.', ',')}&nbsp;€ par kilomètre</li>
           </ul>
-          <div class="presta-offers">
-            <p class="presta-section-label">Formules</p>
-            <div class="presta-formule">
-              <p>1 heure<span class="presta-formule-detail">30 photos minimum choisies et livrées</span></p>
-              <p class="presta-formule-price">350 €</p>
-            </div>
-            <div class="presta-formule">
-              <p>2 heures<span class="presta-formule-detail">60 photos minimum choisies et livrées</span><span class="presta-formule-detail">Un cliché choisi par mon regard, imprimé</span></p>
-              <p class="presta-formule-price">450 €</p>
-            </div>
-            <span class="presta-price-note">Déplacement offert jusqu'à 40&nbsp;km.</span>
-          </div>
-          <a href="#contact" class="btn">Me contacter</a>
-        </article>
-
-        <article class="presta-card">
-          <h3 class="presta-title"><span class="presta-kicker">Famille</span>Les vôtres</h3>
-          <p class="presta-desc">
-            Je capture votre famille telle qu'elle est&nbsp;;<br />
-            les rires, le désordre, la tendresse.
-          </p>
-          <p class="presta-section-label">Expérience</p>
-          <ul class="presta-includes">
-            <li>Prise de contact via le formulaire</li>
-            <li>Échange sur WhatsApp</li>
-            <li>Visio rapide pour poser l'intention</li>
-            <li>Puis préparation libre selon vos envies</li>
-          </ul>
-          <p class="presta-section-label">La séance</p>
-          <ul class="presta-includes">
-            <li>Chez vous ou dans un lieu qui vous ressemble</li>
-            <li>Je vous guide, sans rien figer</li>
-          </ul>
-          <p class="presta-section-label">Ce que vous recevez</p>
-          <ul class="presta-includes">
-            <li>Fichiers en haute résolution, sur une galerie privée</li>
-          </ul>
-          <div class="presta-offers">
-            <p class="presta-section-label">Formule</p>
-            <div class="presta-formule">
-              <p>2 heures<span class="presta-formule-detail">60 photos minimum choisies et livrées</span><span class="presta-formule-detail">Un cliché choisi par mon regard, imprimé</span></p>
-              <p class="presta-formule-price">500 €</p>
-            </div>
-            <span class="presta-price-note">Déplacement offert jusqu'à 40&nbsp;km.</span>
-          </div>
-          <a href="#contact" class="btn">Me contacter</a>
-        </article>
-
-        <article class="presta-card">
-          <h3 class="presta-title"><span class="presta-kicker">Mariage</span>Pour toujours</h3>
-          <p class="presta-desc">
-            Je capture votre journée comme vous la vivez&nbsp;;<br />
-            dans le désordre, la tendresse, le chaos, la vérité des moments.
-          </p>
-          <p class="presta-section-label">Expérience</p>
-          <ul class="presta-includes">
-            <li>Prise de contact via le formulaire</li>
-            <li>Échange sur WhatsApp</li>
-            <li>Visio pour découvrir votre histoire</li>
-            <li>Puis échanges libres, autant que nécessaire jusqu'au jour J</li>
-          </ul>
-          <p class="presta-section-label">Ce que vous recevez</p>
-          <ul class="presta-includes">
-            <li>Reportage complet de la journée</li>
-            <li>Fichiers en haute résolution, sur une galerie privée</li>
-            <li>Livraison sous 6 à 8 semaines</li>
-            <li>Un cliché choisi par mon regard, imprimé</li>
-          </ul>
-          <p class="presta-price">
-            À partir de 2 200 €
-            <span class="presta-price-note">Déplacement offert jusqu'à 40&nbsp;km. Hébergement en supplément si nécessaire.</span>
-          </p>
-          <a href="#contact" class="btn">Me contacter</a>
-        </article>
+          <p class="presta-section-label">Comment ça se passe</p>
+          <ol class="etapes">
+            <li>Vous m'écrivez via le formulaire</li>
+            <li>On échange sur WhatsApp</li>
+            <li>Une visio rapide pour poser l'intention</li>
+            <li>La séance, dans un lieu qui vous ressemble</li>
+            <li>Vos photos, sur une galerie privée</li>
+          </ol>
+          <a href="#contact" class="btn">Réserver une séance</a>
+        </div>
 
       </div>
     </section>
@@ -228,7 +126,7 @@ const tagline = "Quietly observe what matters most";
           </p>
           <p class="about-location">Basée sur la Côte d'Azur, entre Monaco et Menton. Disponible partout.</p>
           <p class="about-sign">À très vite,<br />Roxane<span class="about-sign-mark" aria-hidden="true"><Fragment set:html={logomark} /></span></p>
-          <a href="#contact" class="btn btn--outline">Me contacter</a>
+          <a href="#contact" class="btn btn--outline">Réserver une séance</a>
         </div>
       </div>
     </section>
@@ -238,11 +136,13 @@ const tagline = "Quietly observe what matters most";
       <span class="contact-mark" aria-hidden="true"><Fragment set:html={logomark} /></span>
       <div class="contact-wrap">
         <div class="section-head">
-          <h2 class="title">Contact</h2>
+          <h2 class="title">Réserver une séance</h2>
+          <p class="subtitle">Quelques mots suffisent&nbsp;: je reviens vers vous pour en parler.</p>
         </div>
         <form
           name="contact"
           method="POST"
+          action="/merci/"
           data-netlify="true"
           netlify-honeypot="bot-field"
         >
@@ -261,37 +161,37 @@ const tagline = "Quietly observe what matters most";
           </div>
           <div class="form-row">
             <div class="field">
-              <label for="phone">Téléphone</label>
-              <input id="phone" type="tel" name="phone" required autocomplete="tel" />
-            </div>
-            <div class="field">
-              <label for="project">Projet</label>
+              <label for="project">Séance</label>
               <select id="project" name="project" required>
-                <option value="" disabled selected>Couple, famille ou mariage&nbsp;?</option>
+                <option value="" disabled selected>Couple, famille ou solo&nbsp;?</option>
                 <option value="couple">Couple</option>
                 <option value="famille">Famille</option>
-                <option value="mariage">Mariage</option>
+                <option value="solo">Solo</option>
               </select>
+            </div>
+            <div class="field">
+              <label for="phone">Téléphone <span class="field-opt">pour WhatsApp, facultatif</span></label>
+              <input id="phone" type="tel" name="phone" autocomplete="tel" />
             </div>
           </div>
           <div class="form-row">
             <div class="field">
-              <label for="date">Date</label>
-              <input id="date" type="text" name="date" required placeholder="JJ/MM/AAAA" />
+              <label for="date">Date souhaitée <span class="field-opt">facultatif</span></label>
+              <input id="date" type="text" name="date" placeholder="JJ/MM/AAAA, ou « en mai »" />
             </div>
             <div class="field">
-              <label for="lieu">Lieu</label>
-              <input id="lieu" type="text" name="lieu" required placeholder="ex&nbsp;: Monaco, Menton, Nice…" />
+              <label for="lieu">Lieu <span class="field-opt">facultatif</span></label>
+              <input id="lieu" type="text" name="lieu" placeholder="ex&nbsp;: Monaco, Menton, Nice…" />
             </div>
           </div>
           <div class="field">
             <label for="message">Message</label>
             <textarea
               id="message" name="message" rows="5" required
-              placeholder="Parlez-moi de votre histoire."
+              placeholder="Parlez-moi de vous, de ce que vous aimeriez."
             ></textarea>
           </div>
-          <button type="submit" class="btn">Envoyer</button>
+          <button type="submit" class="btn">Envoyer ma demande</button>
         </form>
         <p class="contact-ig">
           Retrouvez-moi sur
@@ -300,40 +200,11 @@ const tagline = "Quietly observe what matters most";
       </div>
     </section>
 
-    <!-- FOOTER -->
-    <footer class="footer">
-      <span class="footer-logo" role="img" aria-label={`${brand} — ${tagline}`}><Fragment set:html={logo} /></span>
-      <span class="footer-copy">&copy; {new Date().getFullYear()} Eterna. Tous droits réservés.</span>
-    </footer>
-
     <script>
-      // Nav scroll
-      const nav  = document.getElementById('nav');
-      const hero = document.querySelector('.hero');
-      if (nav && hero) {
-        new IntersectionObserver(
-          ([e]) => nav.classList.toggle('nav--solid', !e.isIntersecting),
-          { threshold: 0.05 }
-        ).observe(hero);
-      }
-
-      // Menu mobile
-      const mobileBtn  = document.getElementById('mobile-btn');
-      const mobileMenu = document.getElementById('mobile-menu');
-      if (mobileBtn && mobileMenu) {
-        function toggleMenu(open) {
-          mobileBtn.classList.toggle('open', open);
-          mobileMenu.classList.toggle('open', open);
-          mobileBtn.setAttribute('aria-expanded', String(open));
-          mobileMenu.setAttribute('aria-hidden', String(!open));
-          mobileMenu.inert = !open;
-          document.body.style.overflow = open ? 'hidden' : '';
-        }
-        mobileBtn.addEventListener('click', () => toggleMenu(!mobileMenu.classList.contains('open')));
-        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
-        document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleMenu(false); });
-      }
+      // Arrivée depuis une galerie (?seance=couple) : la catégorie est déjà choisie dans le formulaire
+      const seance = new URLSearchParams(location.search).get('seance');
+      const select = document.querySelector<HTMLSelectElement>('#project');
+      if (seance && select && [...select.options].some((o) => o.value === seance)) select.value = seance;
     </script>
 
-  </body>
-</html>
+</Base>

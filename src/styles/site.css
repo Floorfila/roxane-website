@@ -129,12 +129,6 @@ svg { display: block; }
   overflow: hidden;
   background: var(--violet);
 }
-.hero-img {
-  position: absolute; inset: 0;
-  background: var(--violet);
-  background-size: cover;
-  background-position: center;
-}
 .hero-overlay {
   position: absolute; inset: 0;
   background: radial-gradient(ellipse at center, rgba(113, 91, 110, 0.16) 0%, transparent 65%);
@@ -166,6 +160,37 @@ svg { display: block; }
   letter-spacing: 0.26em; text-transform: uppercase;
   color: rgba(234, 227, 210, 0.55);
 }
+
+/* Haut de page en photos : une seule sur téléphone, trois côte à côte sur ordinateur (la 1re au centre) */
+.hero-photos {
+  position: absolute; inset: 0;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+}
+.hero-photos picture { display: block; min-height: 0; }
+.hero-photos picture:nth-child(1) { order: 2; }
+.hero-photos picture:nth-child(2) { order: 1; }
+.hero-photos picture:nth-child(3) { order: 3; }
+.hero-photos img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero--photos .hero-overlay {
+  background: linear-gradient(180deg, rgba(22, 9, 16, 0.55) 0%, rgba(22, 9, 16, 0.32) 45%, rgba(22, 9, 16, 0.62) 100%);
+}
+.hero--photos .hero-specialty { color: rgba(234, 227, 210, 0.85); }
+@media (max-width: 760px) {
+  .hero-photos { grid-template-columns: 1fr; }
+  .hero-photos picture:not(:first-child) { display: none; }
+}
+.hero-actions {
+  margin-top: 2.6rem;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 1.2rem 2rem;
+}
+.hero-link {
+  font-family: var(--mono); font-size: 0.85rem;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--linen); text-decoration: none;
+  border-bottom: 1px solid rgba(234, 227, 210, 0.5); padding-bottom: 2px;
+}
+.hero-link:hover { border-bottom-color: var(--linen); }
 
 /* ── SECTIONS ── */
 .section {
@@ -204,41 +229,167 @@ svg { display: block; }
 .btn:hover { background: transparent; color: var(--bordeaux); }
 .btn--outline { background: transparent; color: var(--bordeaux); }
 .btn--outline:hover { background: var(--bordeaux); color: var(--linen); }
+.btn--light { background: var(--linen); border-color: var(--linen); color: var(--violet); }
+.btn--light:hover { background: transparent; color: var(--linen); }
 
-/* ── GALLERY ── en attendant les photos : aplats Beige Sand / Dusty Lavender, logomark en filigrane */
-.gallery {
+/* Bouton « Réserver » du menu : toujours visible, y compris sur téléphone */
+.nav-logo { margin-right: auto; }
+.nav-cta {
+  margin-left: 2.2rem;
+  padding: 0.55rem 1.15rem;
+  border: 1px solid rgba(234, 227, 210, 0.7);
+  color: var(--linen);
+  font-family: var(--sans); font-size: 0.64rem; font-weight: 400;
+  letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+.nav-cta:hover { background: var(--linen); color: var(--violet); }
+.nav.nav--solid .nav-cta { background: var(--bordeaux); border-color: var(--bordeaux); color: var(--linen); }
+.nav.nav--solid .nav-cta:hover { background: transparent; color: var(--bordeaux); }
+body:has(.nav-mobile.open) .nav-cta { visibility: hidden; }
+
+/* ── GALERIES ── une carte par shooting : couverture verticale, catégorie et prénoms en dessous */
+.cartes {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  gap: 3rem 1.5rem;
 }
-.gallery-item { aspect-ratio: 1 / 1; overflow: hidden; }
-.gallery-ph {
-  width: 100%; height: 100%;
-  display: flex; align-items: center; justify-content: center;
-  transition: transform 0.6s var(--ease);
+.cartes > .carte:last-child:nth-child(3n + 1) { grid-column: 2; }   /* carte seule sur sa ligne : au centre */
+.carte {
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center; text-decoration: none; color: var(--ink);
 }
-.gallery-ph svg { width: 18%; height: auto; opacity: 0.35; }
-.gallery-item:hover .gallery-ph { transform: scale(1.04); }
-.gallery-ph-1, .gallery-ph-5, .gallery-ph-9 { background: var(--sand);     color: var(--violet); }
-.gallery-ph-2, .gallery-ph-6, .gallery-ph-7 { background: var(--lavender); color: var(--linen); }
-.gallery-ph-3, .gallery-ph-4, .gallery-ph-8 { background: var(--violet);   color: var(--lavender); }
+.carte-photo {
+  display: block; width: 100%;
+  aspect-ratio: 4 / 5; overflow: hidden;
+  background: var(--sand);
+}
+.carte-photo picture { display: block; height: 100%; }
+.carte-photo img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.8s var(--ease);
+}
+.carte:hover .carte-photo img { transform: scale(1.03); }
+.carte-cat {
+  margin-top: 1.1rem;
+  font-family: var(--mono); font-size: 0.75rem;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--bordeaux);
+}
+.carte-nom {
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem); font-weight: 300;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
 
-/* ── PRESTATIONS ── bande Beige Sand, cartes Soft Linen */
-#prestations, #services { background: var(--sand); }
-.presta-grid {
+/* ── PAGE D'UN SHOOTING ── */
+/* --nav-h : hauteur du menu fixe, mesurée par le script de Base.astro (valeur de secours ici) */
+.gal-page { padding-top: var(--nav-h, 83px); }
+.gal { max-width: 1180px; margin: 0 auto; padding: 3.5rem 4rem 0; }
+.gal-head { margin-bottom: 3rem; }
+.gal .presta-kicker { text-transform: uppercase; }
+/* Barre de retour collée sous le menu pendant qu'on fait défiler les photos */
+.gal-bar {
+  position: sticky; top: var(--nav-h, 83px); z-index: 50;
+  background: rgba(234, 227, 210, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.gal-bar-in {
+  max-width: 1180px; margin: 0 auto; padding: 0.8rem 4rem;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+}
+.gal-back {
+  font-family: var(--mono); font-size: 0.85rem; letter-spacing: 0.06em;
+  color: var(--ink); text-decoration: none;
+}
+.gal-back:hover { color: var(--bordeaux); }
+.gal-bar-nom {
+  font-family: var(--mono); font-size: 0.78rem;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted);
+}
+.gal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; align-items: start; }
+.gal-item { display: block; background: var(--sand); cursor: zoom-in; }
+.gal-item picture, .gal-item img { display: block; width: 100%; height: auto; }
+.gal-cta {
+  padding: 6.5rem 1rem;
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  text-align: center;
+}
+.gal-cta-text { font-size: 0.95rem; color: var(--muted); }
+.gal-cta-prix {
+  margin-bottom: 1.6rem;
+  font-family: var(--mono); font-size: 1.1rem; letter-spacing: 0.08em; color: var(--ink);
+}
+.gal-more { padding: 4rem 0 7rem; border-top: 1px solid var(--border); }
+.gal-more .presta-section-label { text-align: center; margin-bottom: 2.2rem; }
+
+/* Visionneuse plein écran */
+.lb {
+  position: fixed; inset: 0;
+  width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: rgba(22, 9, 16, 0.97); color: var(--linen);
+}
+.lb[open] { display: flex; align-items: center; justify-content: center; }
+.lb::backdrop { background: rgba(22, 9, 16, 0.97); }
+.lb-img { max-width: 92vw; max-height: 86dvh; width: auto; height: auto; }
+.lb-count {
+  position: absolute; bottom: 1.2rem; left: 50%; transform: translateX(-50%);
+  font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.15em; color: var(--sand);
+}
+.lb-btn {
+  position: absolute;
+  background: none; border: 0; cursor: pointer;
+  color: var(--linen); opacity: 0.7;
+  font-family: var(--sans); font-size: 2.6rem; font-weight: 300; line-height: 1;
+  padding: 1rem 1.2rem;
+}
+.lb-btn:hover { opacity: 1; }
+.lb-btn:focus-visible { outline-color: var(--sand); }
+.lb-prev { left: 0.25rem; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 0.25rem; top: 50%; transform: translateY(-50%); }
+.lb-close { top: 0.25rem; right: 0.25rem; }
+body:has(.lb[open]) { overflow: hidden; }
+
+/* ── TARIFS ── bande Night Bordeaux (comme le pied de page, demande de Valentin du 17/12/2026) :
+   les trois séances à gauche en Soft Linen / Beige Sand, le tarif unique dans une carte Soft Linen */
+#tarifs, #pricing { background: var(--bordeaux); }
+#tarifs > .section-head .title, #pricing > .section-head .title { color: var(--linen); }
+.tarif-cats .presta-title { color: var(--linen); }
+.tarif-cats .presta-kicker { color: var(--sand); }
+.tarif-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 4rem;
+  align-items: start;
+}
+.tarif-cats { display: flex; flex-direction: column; gap: 2.6rem; padding-top: 1rem; }
+.tarif-cat .presta-desc { color: rgba(234, 227, 210, 0.82); }
+.tarif-prix {
+  font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 300;
+  letter-spacing: 0.04em; line-height: 1.2;
+}
+.tarif-card .btn { align-self: flex-start; margin-top: 0.5rem; }
+.etapes {
+  list-style: none; counter-reset: etape;
+  display: flex; flex-direction: column; gap: 0.45rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+}
+.etapes li {
+  counter-increment: etape;
+  position: relative; padding-left: 1.6rem;
+  font-family: var(--mono); font-size: 0.95rem; color: var(--ink);
+}
+.etapes li::before {
+  content: counter(etape);
+  position: absolute; left: 0;
+  color: var(--bordeaux); font-size: 0.85rem;
 }
 .presta-card {
   background: var(--linen);
   padding: 2.75rem 2.5rem;
   display: flex; flex-direction: column; gap: 1.5rem;
-}
-/* Entre tablette et grand écran : 2 colonnes, le mariage pleine largeur en dessous */
-@media (max-width: 1200px) {
-  .presta-grid { grid-template-columns: 1fr 1fr; }
-  .presta-card:last-child { grid-column: 1 / -1; }
 }
 .presta-title {
   font-family: var(--sans);
@@ -246,7 +397,7 @@ svg { display: block; }
   font-weight: 300; text-transform: uppercase;
   letter-spacing: 0.08em; color: var(--ink);
 }
-/* Catégorie au-dessus du nom de la prestation (À deux, Les vôtres, Pour toujours) */
+/* Catégorie au-dessus du nom de la prestation (À deux, Les vôtres) */
 .presta-kicker {
   display: block;
   font-family: var(--mono);
@@ -282,11 +433,6 @@ svg { display: block; }
   color: var(--bordeaux);
   padding-top: 0.25rem;
 }
-.presta-price {
-  font-size: 1rem; font-weight: 400;
-  letter-spacing: 0.06em;
-  color: var(--ink); margin-top: auto;
-}
 .presta-price-note {
   display: block;
   font-family: var(--mono);
@@ -294,26 +440,6 @@ svg { display: block; }
   letter-spacing: 0.01em;
   color: var(--muted); margin-top: 0.25rem;
 }
-/* Formules couple : durée et nombre de photos à gauche, prix à droite */
-.presta-offers {
-  margin-top: auto;
-  display: flex; flex-direction: column; gap: 0.75rem;
-}
-.presta-formule {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-  padding-top: 0.6rem;
-  border-top: 1px solid var(--border);
-  font-size: 1rem; font-weight: 400;
-  letter-spacing: 0.06em; color: var(--ink);
-}
-.presta-formule-detail {
-  display: block;
-  font-family: var(--mono);
-  font-size: 0.85rem; font-weight: 400;
-  letter-spacing: 0.01em;
-  color: var(--muted);
-}
-.presta-formule-price { white-space: nowrap; }
 
 /* ── ABOUT ── */
 .about-grid {
@@ -403,6 +529,7 @@ form input:focus, form select:focus, form textarea:focus {
   border-bottom-color: var(--bordeaux);
 }
 form select { -webkit-appearance: none; appearance: none; cursor: pointer; }
+.field-opt { margin-left: 0.4rem; text-transform: none; letter-spacing: 0.04em; opacity: 0.75; }
 form textarea { resize: vertical; }
 form ::placeholder { color: rgba(113, 91, 110, 0.55); }
 form button { align-self: flex-start; }
@@ -421,6 +548,16 @@ form button { align-self: flex-start; }
   transition: border-color 0.2s;
 }
 .contact-ig a:hover { border-bottom-color: var(--bordeaux); }
+
+/* ── PAGE MERCI ── après l'envoi du formulaire */
+.merci {
+  min-height: 80svh; padding-top: 10rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
+  text-align: center;
+}
+.merci .presta-kicker { text-transform: uppercase; }
+.merci p { color: var(--muted); }
+.merci .about-sign { font-family: var(--script); font-size: 1.7rem; line-height: 1.35; color: var(--ink); margin: 1rem 0; }
 
 /* ── FOOTER ── fond Night Bordeaux, logo Beige Sand */
 .footer {
@@ -523,8 +660,12 @@ form button { align-self: flex-start; }
 @media (max-width: 860px) {
   .nav { padding: 1.2rem 2rem; }
   .section { padding: 5rem 2rem; }
-  .gallery { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .presta-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+  .cartes { grid-template-columns: repeat(2, 1fr); gap: 2.2rem 0.9rem; }
+  .cartes > .carte:last-child:nth-child(3n + 1) { grid-column: auto; }
+  .cartes > .carte:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 0.45rem); }
+  .gal { padding: 3rem 2rem 0; }
+  .gal-bar-in { padding: 0.75rem 2rem; }
+  .tarif-grid { grid-template-columns: 1fr; gap: 2.5rem; }
   .presta-card { padding: 2.25rem 1.75rem; }
   .about-grid { grid-template-columns: 1fr; gap: 3rem; }
   .footer { padding: 3rem 2rem 2rem; }
@@ -534,7 +675,10 @@ form button { align-self: flex-start; }
   .nav-right { display: none; }          /* cache nav desktop + switch */
   .nav-mobile-btn { display: flex; }     /* affiche le bouton hamburger */
   .nav-logo { width: 92px; }
-  .gallery { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .nav-cta { margin-left: 0; margin-right: 1.1rem; padding: 0.5rem 0.9rem; }
+  .gal { padding: 2.5rem 1.1rem 0; }
+  .gal-bar-in { padding: 0.7rem 1.1rem; }
+  .gal-grid { grid-template-columns: 1fr; gap: 0.8rem; }
   .form-row { grid-template-columns: 1fr; }
 }
 

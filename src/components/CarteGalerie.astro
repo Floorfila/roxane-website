@@ -1,0 +1,21 @@
+---
+// Carte d'un shooting : photo de couverture, prénoms en dessous, catégorie ; mène à sa galerie.
+import { Picture } from 'astro:assets';
+import { categories, type Galerie } from '../data/galeries';
+
+interface Props { galerie: Galerie; lang: 'fr' | 'en'; }
+const { galerie: g, lang } = Astro.props;
+const href = lang === 'fr' ? `/galeries/${g.slug}/` : `/en/galleries/${g.slug}/`;
+const alt = lang === 'fr'
+  ? `${g.nom}, séance ${categories[g.categorie].fr.toLowerCase()} — ouvrir la galerie`
+  : `${g.nom}, ${categories[g.categorie].en.toLowerCase()} session — open the gallery`;
+---
+
+<a href={href} class="carte">
+  <span class="carte-photo">
+    <Picture src={g.cover} formats={['avif', 'webp']} widths={[360, 540, 760]}
+      sizes="(max-width: 540px) 46vw, (max-width: 860px) 45vw, 31vw" alt={alt} loading="lazy" />
+  </span>
+  <span class="carte-cat">{categories[g.categorie][lang]}</span>
+  <span class="carte-nom">{g.nom}</span>
+</a>
