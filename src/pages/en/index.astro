@@ -67,7 +67,7 @@ const tagline = "Quietly observe what matters most";
             <p class="presta-desc">I capture your family as it is:<br />the laughter, the mess, the tenderness.</p>
           </article>
           <article class="tarif-cat">
-            <h3 class="presta-title"><span class="presta-kicker">Solo</span>Just You</h3>
+            <h3 class="presta-title"><span class="presta-kicker">Portrait</span>Just You</h3>
             <p class="presta-desc">I capture who you are:<br />a glance, a light, a moment that is yours alone.</p>
           </article>
         </div>
@@ -75,7 +75,7 @@ const tagline = "Quietly observe what matters most";
         <div class="presta-card tarif-card">
           <p class="presta-section-label">One rate</p>
           <p class="tarif-prix">{prixHeure('en')}</p>
-          <p class="presta-price-note">Couple, family or solo: the same price.<br />In the studio: {tarifStudio}&nbsp;€ per hour, studio rental included.</p>
+          <p class="presta-price-note">Couple, family or portrait: the same price.<br />In the studio: {tarifStudio}&nbsp;€ per hour, studio rental included.</p>
           <p class="presta-section-label">What you receive</p>
           <ul class="presta-includes">
             <li>{photosParHeure} photos per hour of session, in high resolution</li>
@@ -163,10 +163,10 @@ const tagline = "Quietly observe what matters most";
             <div class="field">
               <label for="project">Session</label>
               <select id="project" name="project" required>
-                <option value="" disabled selected>Couple, family or solo?</option>
+                <option value="" disabled selected>Couple, family or portrait?</option>
                 <option value="couple">Couple</option>
                 <option value="family">Family</option>
-                <option value="solo">Solo</option>
+                <option value="portrait">Portrait</option>
               </select>
             </div>
             <div class="field">

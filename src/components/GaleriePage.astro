@@ -11,18 +11,18 @@ interface Props { galerie: Galerie; lang: 'fr' | 'en'; }
 const { galerie: g, lang } = Astro.props;
 const fr = lang === 'fr';
 const home = fr ? '/' : '/en/';
-const cat = categories[g.categorie][lang].toLowerCase();   // aussi la valeur du formulaire (couple, famille / family, solo)
+const cat = categories[g.categorie][lang].toLowerCase();   // aussi la valeur du formulaire (couple, famille / family, portrait)
 const n = g.photos.length;
 const t = fr
   ? { title: `${g.nom} — séance ${cat} | Eterna`,
       description: `Séance photo ${cat} avec ${g.nom}, par Roxane (Eterna), photographe de couple, de famille et de portrait à Monaco, Nice et Menton.`,
       back: 'Toutes les galeries', kicker: `Séance ${cat}`, alt: (i: number) => `${g.nom}, séance ${cat} — photo ${i} sur ${n}`,
-      ctaKicker: 'Une séance à vous ?', ctaTitle: 'Couple, famille ou solo', ctaText: 'Un seul tarif, quelle que soit la séance.',
+      ctaKicker: 'Une séance à vous ?', ctaTitle: 'Couple, famille ou portrait', ctaText: 'Un seul tarif, quelle que soit la séance.',
       book: 'Réserver une séance', more: "D'autres histoires", close: 'Fermer', prev: 'Photo précédente', next: 'Photo suivante' }
   : { title: `${g.nom} — ${cat} session | Eterna`,
       description: `${categories[g.categorie].en} photo session with ${g.nom}, by Roxane (Eterna), couple, family and portrait photographer in Monaco, Nice and Menton.`,
       back: 'All galleries', kicker: `${categories[g.categorie].en} session`, alt: (i: number) => `${g.nom}, ${cat} session — photo ${i} of ${n}`,
-      ctaKicker: 'Your own session?', ctaTitle: 'Couple, family or solo', ctaText: 'One rate, whatever the session.',
+      ctaKicker: 'Your own session?', ctaTitle: 'Couple, family or portrait', ctaText: 'One rate, whatever the session.',
       book: 'Book a session', more: 'More stories', close: 'Close', prev: 'Previous photo', next: 'Next photo' };
 
 // Grandes versions pour la visionneuse, et image de partage (1200 × 630, recadrée sur la couverture)

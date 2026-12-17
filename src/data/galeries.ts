@@ -4,22 +4,22 @@
 // couverture = numéro de la photo de la carte.
 import type { ImageMetadata } from 'astro';
 
-export type Categorie = 'couple' | 'famille' | 'solo';
+export type Categorie = 'couple' | 'famille' | 'portrait';
 
 export const categories: Record<Categorie, { fr: string; en: string }> = {
   couple: { fr: 'Couple', en: 'Couple' },
   famille: { fr: 'Famille', en: 'Family' },
-  solo: { fr: 'Solo', en: 'Solo' },
+  portrait: { fr: 'Portrait', en: 'Portrait' },
 };
 
 const liste: { slug: string; nom: string; categorie: Categorie; couverture: number }[] = [
   { slug: 'amanda-leo', nom: 'Amanda & Léo', categorie: 'couple', couverture: 2 },
-  { slug: 'naomi', nom: 'Naomi', categorie: 'solo', couverture: 4 },
+  { slug: 'naomi', nom: 'Naomi', categorie: 'portrait', couverture: 4 },
   { slug: 'chloe-yann', nom: 'Chloé & Yann', categorie: 'couple', couverture: 3 },
-  { slug: 'noemie', nom: 'Noémie', categorie: 'solo', couverture: 6 },
+  { slug: 'noemie', nom: 'Noémie', categorie: 'portrait', couverture: 6 },
   { slug: 'romane-hugo', nom: 'Romane & Hugo', categorie: 'couple', couverture: 10 },
   { slug: 'alessia-tommy', nom: 'Alessia & Tommy', categorie: 'couple', couverture: 8 },
-  { slug: 'alessia', nom: 'Alessia', categorie: 'solo', couverture: 9 },
+  { slug: 'alessia', nom: 'Alessia', categorie: 'portrait', couverture: 9 },
 ];
 
 const fichiers = import.meta.glob<{ default: ImageMetadata }>('../assets/galeries/*/*.jpg', { eager: true });

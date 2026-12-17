@@ -67,7 +67,7 @@ const tagline = "Quietly observe what matters most";
             <p class="presta-desc">Je capture votre famille telle qu'elle est&nbsp;;<br />les rires, le désordre, la tendresse.</p>
           </article>
           <article class="tarif-cat">
-            <h3 class="presta-title"><span class="presta-kicker">Solo</span>À vous</h3>
+            <h3 class="presta-title"><span class="presta-kicker">Portrait</span>À vous</h3>
             <p class="presta-desc">Je capture qui vous êtes&nbsp;;<br />un regard, une lumière, un moment rien qu'à vous.</p>
           </article>
         </div>
@@ -75,7 +75,7 @@ const tagline = "Quietly observe what matters most";
         <div class="presta-card tarif-card">
           <p class="presta-section-label">Un seul tarif</p>
           <p class="tarif-prix">{prixHeure('fr')}</p>
-          <p class="presta-price-note">Couple, famille ou solo&nbsp;: le même prix.<br />En studio&nbsp;: {tarifStudio}&nbsp;€ de l'heure, location du studio comprise.</p>
+          <p class="presta-price-note">Couple, famille ou portrait&nbsp;: le même prix.<br />En studio&nbsp;: {tarifStudio}&nbsp;€ de l'heure, location du studio comprise.</p>
           <p class="presta-section-label">Ce que vous recevez</p>
           <ul class="presta-includes">
             <li>{photosParHeure} photos par heure de séance, en haute résolution</li>
@@ -163,10 +163,10 @@ const tagline = "Quietly observe what matters most";
             <div class="field">
               <label for="project">Séance</label>
               <select id="project" name="project" required>
-                <option value="" disabled selected>Couple, famille ou solo&nbsp;?</option>
+                <option value="" disabled selected>Couple, famille ou portrait&nbsp;?</option>
                 <option value="couple">Couple</option>
                 <option value="famille">Famille</option>
-                <option value="solo">Solo</option>
+                <option value="portrait">Portrait</option>
               </select>
             </div>
             <div class="field">
