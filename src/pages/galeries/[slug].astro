@@ -1,0 +1,11 @@
+---
+import GaleriePage from '../../components/GaleriePage.astro';
+import { galeries } from '../../data/galeries';
+
+export function getStaticPaths() {
+  return galeries.map((galerie) => ({ params: { slug: galerie.slug }, props: { galerie } }));
+}
+const { galerie } = Astro.props;
+---
+
+<GaleriePage galerie={galerie} lang="fr" />

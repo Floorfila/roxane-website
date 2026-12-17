@@ -1,0 +1,118 @@
+---
+// Page d'un shooting (FR et EN) : les photos, la visionneuse plein écran, puis l'appel à réserver
+// (avec la catégorie déjà choisie dans le formulaire) et d'autres galeries pour continuer.
+import { Picture, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import CarteGalerie from './CarteGalerie.astro';
+import { galeries, categories, type Galerie } from '../data/galeries';
+import { prixHeure } from '../data/tarifs';
+
+interface Props { galerie: Galerie; lang: 'fr' | 'en'; }
+const { galerie: g, lang } = Astro.props;
+const fr = lang === 'fr';
+const home = fr ? '/' : '/en/';
+const cat = categories[g.categorie][lang].toLowerCase();
+const n = g.photos.length;
+const t = fr
+  ? { title: `${g.nom} — séance ${cat} | Eterna`,
+      description: `Séance photo ${cat} avec ${g.nom}, par Roxane (Eterna), photographe de couple, de famille et de portrait à Monaco, Nice et Menton.`,
+      back: 'Toutes les galeries', kicker: `Séance ${cat}`, alt: (i: number) => `${g.nom}, séance ${cat} — photo ${i} sur ${n}`,
+      ctaKicker: 'Une séance à vous ?', ctaTitle: 'Couple, famille ou solo', ctaText: 'Un seul tarif, quelle que soit la séance.',
+      book: 'Réserver une séance', more: "D'autres histoires", close: 'Fermer', prev: 'Photo précédente', next: 'Photo suivante' }
+  : { title: `${g.nom} — ${cat} session | Eterna`,
+      description: `${categories[g.categorie].en} photo session with ${g.nom}, by Roxane (Eterna), couple, family and portrait photographer in Monaco, Nice and Menton.`,
+      back: 'All galleries', kicker: `${categories[g.categorie].en} session`, alt: (i: number) => `${g.nom}, ${cat} session — photo ${i} of ${n}`,
+      ctaKicker: 'Your own session?', ctaTitle: 'Couple, family or solo', ctaText: 'One rate, whatever the session.',
+      book: 'Book a session', more: 'More stories', close: 'Close', prev: 'Previous photo', next: 'Next photo' };
+
+// Grandes versions pour la visionneuse, et image de partage (1200 × 630, recadrée sur la couverture)
+const grandes = await Promise.all(g.photos.map((p) => getImage({ src: p, width: 1200, format: 'webp' })));
+const partage = await getImage({ src: g.cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+
+// Trois autres galeries, à la suite dans l'ordre du site
+const i0 = galeries.findIndex((x) => x.slug === g.slug);
+const autres = [1, 2, 3].map((k) => galeries[(i0 + k) % galeries.length]);
+---
+
+<Base lang={lang} title={t.title} description={t.description}
+  path={fr ? `/galeries/${g.slug}/` : `/en/galleries/${g.slug}/`}
+  alternates={{ fr: `/galeries/${g.slug}/`, en: `/en/galleries/${g.slug}/` }}
+  image={partage.src} solidNav>
+
+  <main class="gal">
+    <header class="gal-head">
+      <a href={home + '#portfolio'} class="gal-back">← {t.back}</a>
+      <p class="presta-kicker">{t.kicker}</p>
+      <h1 class="title">{g.nom}</h1>
+    </header>
+
+    <div class="gal-grid">
+      {g.photos.map((p, i) => (
+        <a href={grandes[i].src} class="gal-item" data-i={i}>
+          <Picture src={p} formats={['avif', 'webp']} widths={[420, 700, 1000]}
+            sizes="(max-width: 700px) 100vw, 540px" alt={t.alt(i + 1)}
+            loading={i < 2 ? 'eager' : 'lazy'} />
+        </a>
+      ))}
+    </div>
+
+    <section class="gal-cta">
+      <p class="presta-kicker">{t.ctaKicker}</p>
+      <h2 class="title">{t.ctaTitle}</h2>
+      <p class="gal-cta-text">{t.ctaText}</p>
+      <p class="gal-cta-prix">{prixHeure(lang)}</p>
+      <a href={`${home}?seance=${g.categorie}#contact`} class="btn">{t.book}</a>
+    </section>
+
+    <section class="gal-more">
+      <h2 class="presta-section-label">{t.more}</h2>
+      <div class="cartes cartes--3">
+        {autres.map((a) => <CarteGalerie galerie={a} lang={lang} />)}
+      </div>
+    </section>
+  </main>
+
+  <dialog class="lb" aria-label={g.nom}>
+    <img class="lb-img" src="" alt="" />
+    <p class="lb-count" aria-live="polite"></p>
+    <button class="lb-btn lb-prev" type="button" aria-label={t.prev}>‹</button>
+    <button class="lb-btn lb-next" type="button" aria-label={t.next}>›</button>
+    <button class="lb-btn lb-close" type="button" aria-label={t.close} autofocus>×</button>
+  </dialog>
+</Base>
+
+<script>
+  // Visionneuse : clic sur une photo → plein écran ; flèches, clavier, glisser du doigt ; Échap ou clic à côté pour fermer.
+  // Sans JavaScript, le lien ouvre simplement la grande photo.
+  const dlg = document.querySelector<HTMLDialogElement>('.lb');
+  const items = [...document.querySelectorAll<HTMLAnchorElement>('.gal-item')];
+  if (dlg && items.length) {
+    const img = dlg.querySelector<HTMLImageElement>('.lb-img')!;
+    const count = dlg.querySelector<HTMLElement>('.lb-count')!;
+    let cur = 0;
+    const show = (k: number) => {
+      cur = (k + items.length) % items.length;
+      img.src = items[cur].href;
+      img.alt = items[cur].querySelector('img')?.alt ?? '';
+      count.textContent = `${cur + 1} / ${items.length}`;
+      [cur + 1, cur - 1].forEach((j) => { new Image().src = items[(j + items.length) % items.length].href; });
+    };
+    items.forEach((a, k) => a.addEventListener('click', (e) => { e.preventDefault(); show(k); dlg.showModal(); }));
+    dlg.querySelector('.lb-prev')!.addEventListener('click', () => show(cur - 1));
+    dlg.querySelector('.lb-next')!.addEventListener('click', () => show(cur + 1));
+    dlg.querySelector('.lb-close')!.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(cur - 1);
+      if (e.key === 'ArrowRight') show(cur + 1);
+    });
+    let x0: number | null = null;
+    dlg.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    dlg.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 50) show(dx < 0 ? cur + 1 : cur - 1);
+      x0 = null;
+    });
+  }
+</script>

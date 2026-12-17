@@ -1,0 +1,120 @@
+---
+// Mise en page commune aux pages FR et EN : en-tête (référencement, polices), menu avec le bouton
+// « Réserver » (toujours visible, y compris sur téléphone), menu mobile, pied de page.
+import '../styles/site.css';
+import logo from '../assets/eterna-logo.svg?raw';
+import wordmark from '../assets/eterna-wordmark.svg?raw';
+import logomark from '../assets/eterna-logomark.svg?raw';
+import Seo from '../components/Seo.astro';
+
+interface Props {
+  lang: 'fr' | 'en';
+  title: string;
+  description: string;
+  path: string;
+  alternates: { fr: string; en: string };
+  image?: string;       // image de partage propre à la page (sinon celle du site)
+  noindex?: boolean;
+  solidNav?: boolean;   // pages sans grande photo en haut : menu sur fond clair dès le départ
+}
+
+const { lang, title, description, path, alternates, image, noindex = false, solidNav = false } = Astro.props;
+const fr = lang === 'fr';
+const home = fr ? '/' : '/en/';
+const t = fr
+  ? { home: 'Eterna — accueil', links: [['#portfolio', 'Galeries'], ['#tarifs', 'Tarifs'], ['#about', 'À propos'], ['#contact', 'Contact']],
+      book: 'Réserver', lang: 'Langue', open: 'Ouvrir le menu', rights: 'Tous droits réservés.' }
+  : { home: 'Eterna — home', links: [['#portfolio', 'Galleries'], ['#pricing', 'Pricing'], ['#about', 'About Me'], ['#contact', 'Contact']],
+      book: 'Book', lang: 'Language', open: 'Open menu', rights: 'All rights reserved.' };
+const brand = 'Eterna';
+const tagline = 'Quietly observe what matters most';
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#160910" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <Seo lang={lang} path={path} alternates={alternates} title={title} description={description} image={image} />
+    <link rel="preload" href="/fonts/Poppins-Light.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Lekton-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+
+    <!-- NAV -->
+    <header class:list={['nav', { 'nav--solid': solidNav }]} id="nav">
+      <a href={home} class="nav-logo" aria-label={t.home}><Fragment set:html={wordmark} /></a>
+      <div class="nav-right">
+        <nav>
+          {t.links.map(([hash, label]) => <a href={home + hash}>{label}</a>)}
+        </nav>
+        <div class="lang-switch" role="group" aria-label={t.lang}>
+          {fr
+            ? <><span class="lang-link lang-active" aria-current="true">FR</span><span class="lang-dot" aria-hidden="true">·</span><a href={alternates.en} class="lang-link" hreflang="en" lang="en">EN</a></>
+            : <><a href={alternates.fr} class="lang-link" hreflang="fr" lang="fr">FR</a><span class="lang-dot" aria-hidden="true">·</span><span class="lang-link lang-active" aria-current="true">EN</span></>}
+        </div>
+      </div>
+      <a href={home + '#contact'} class="nav-cta">{t.book}</a>
+      <button class="nav-mobile-btn" id="mobile-btn" aria-label={t.open} aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <!-- MENU MOBILE -->
+    <div class="nav-mobile" id="mobile-menu" aria-hidden="true" inert>
+      <span class="nav-mobile-mark" aria-hidden="true"><Fragment set:html={logomark} /></span>
+      <nav class="mobile-links">
+        {t.links.map(([hash, label]) => <a href={home + hash}>{label}</a>)}
+      </nav>
+      <div class="mobile-lang">
+        {fr
+          ? <><span class="lang-link lang-active">FR</span><span class="lang-dot" aria-hidden="true">·</span><a href={alternates.en} class="lang-link" hreflang="en" lang="en">EN</a></>
+          : <><a href={alternates.fr} class="lang-link" hreflang="fr" lang="fr">FR</a><span class="lang-dot" aria-hidden="true">·</span><span class="lang-link lang-active">EN</span></>}
+      </div>
+    </div>
+
+    <slot />
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <span class="footer-logo" role="img" aria-label={`${brand} — ${tagline}`}><Fragment set:html={logo} /></span>
+      <span class="footer-copy">&copy; {new Date().getFullYear()} Eterna. {t.rights}</span>
+    </footer>
+
+    <script>
+      // Menu sur fond clair dès qu'on quitte la grande photo du haut (pages qui en ont une)
+      const nav  = document.getElementById('nav');
+      const hero = document.querySelector('.hero');
+      if (nav && hero) {
+        new IntersectionObserver(
+          ([e]) => nav.classList.toggle('nav--solid', !e.isIntersecting),
+          { threshold: 0.05 }
+        ).observe(hero);
+      }
+
+      // Menu mobile
+      const mobileBtn  = document.getElementById('mobile-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileBtn && mobileMenu) {
+        function toggleMenu(open: boolean) {
+          mobileBtn!.classList.toggle('open', open);
+          mobileMenu!.classList.toggle('open', open);
+          mobileBtn!.setAttribute('aria-expanded', String(open));
+          mobileMenu!.setAttribute('aria-hidden', String(!open));
+          mobileMenu!.inert = !open;
+          document.body.style.overflow = open ? 'hidden' : '';
+        }
+        mobileBtn.addEventListener('click', () => toggleMenu(!mobileMenu.classList.contains('open')));
+        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleMenu(false); });
+      }
+    </script>
+
+  </body>
+</html>
