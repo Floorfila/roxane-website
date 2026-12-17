@@ -351,8 +351,12 @@ body:has(.nav-mobile.open) .nav-cta { visibility: hidden; }
 .lb-close { top: 0.25rem; right: 0.25rem; }
 body:has(.lb[open]) { overflow: hidden; }
 
-/* ── TARIFS ── bande Beige Sand : les trois séances à gauche, le tarif unique dans une carte Soft Linen */
-#tarifs, #pricing { background: var(--sand); }
+/* ── TARIFS ── bande Night Bordeaux (comme le pied de page, demande de Valentin du 17/12/2026) :
+   les trois séances à gauche en Soft Linen / Beige Sand, le tarif unique dans une carte Soft Linen */
+#tarifs, #pricing { background: var(--bordeaux); }
+#tarifs > .section-head .title, #pricing > .section-head .title { color: var(--linen); }
+.tarif-cats .presta-title { color: var(--linen); }
+.tarif-cats .presta-kicker { color: var(--sand); }
 .tarif-grid {
   display: grid;
   grid-template-columns: 1fr 1.15fr;
@@ -360,7 +364,7 @@ body:has(.lb[open]) { overflow: hidden; }
   align-items: start;
 }
 .tarif-cats { display: flex; flex-direction: column; gap: 2.6rem; padding-top: 1rem; }
-.tarif-cat .presta-desc { color: var(--ink); }
+.tarif-cat .presta-desc { color: rgba(234, 227, 210, 0.82); }
 .tarif-prix {
   font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 300;
   letter-spacing: 0.04em; line-height: 1.2;
