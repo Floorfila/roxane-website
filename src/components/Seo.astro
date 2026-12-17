@@ -1,6 +1,7 @@
 ---
 // Balises de référencement communes aux pages FR et EN : titre, description, canonical,
 // versions de langue (hreflang), aperçu de partage (Open Graph) et données structurées (schema.org).
+import { tarifHoraire, tarifStudio, photosParHeure, delaiSemaines, kmOfferts } from '../data/tarifs';
 interface Props {
   lang: 'fr' | 'en';
   title: string;
@@ -25,26 +26,28 @@ const areaServed = [
   { '@type': 'AdministrativeArea', name: fr ? 'Riviera italienne' : 'Italian Riviera' },
 ];
 
-// Prestations et prix tels qu'ils sont publiés sur la page (section Prestations / Services).
-const offer = (name: string, desc: string, price: number, from = false) => ({
+// Prestations et prix tels qu'ils sont publiés sur la page (section Tarifs / Pricing) : à l'heure.
+const offer = (name: string, desc: string, price: number) => ({
   '@type': 'Offer',
   itemOffered: { '@type': 'Service', name, description: desc, serviceType: name },
   priceCurrency: 'EUR',
-  ...(from
-    ? { priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'EUR', minPrice: price } }
-    : { price }),
+  priceSpecification: {
+    '@type': 'UnitPriceSpecification', price, priceCurrency: 'EUR', unitCode: 'HUR', unitText: fr ? 'heure' : 'hour',
+  },
   areaServed: fr ? "Côte d'Azur" : 'French Riviera',
 });
 const offers = fr
   ? [
-      offer('Séance couple — 1 heure', '30 photos minimum choisies et livrées, galerie privée.', 350),
-      offer('Séance couple — 2 heures', '60 photos minimum choisies et livrées, un cliché imprimé.', 450),
-      offer('Séance famille — 2 heures', '60 photos minimum choisies et livrées, un cliché imprimé.', 500),
+      offer('Séance photo couple, famille ou solo',
+        `${photosParHeure} photos par heure, en haute résolution, livrées sous ${delaiSemaines} semaines sur une galerie privée. Déplacement offert jusqu'à ${kmOfferts} km.`,
+        tarifHoraire),
+      offer('Séance photo en studio', 'Location du studio comprise.', tarifStudio),
     ]
   : [
-      offer('Couple session — 1 hour', '30 photos minimum, chosen and delivered, in a private gallery.', 350),
-      offer('Couple session — 2 hours', '60 photos minimum, chosen and delivered, one printed photograph.', 450),
-      offer('Family session — 2 hours', '60 photos minimum, chosen and delivered, one printed photograph.', 500),
+      offer('Couple, family or solo photo session',
+        `${photosParHeure} photos per hour, in high resolution, delivered within ${delaiSemaines} weeks in a private gallery. Travel included up to ${kmOfferts} km.`,
+        tarifHoraire),
+      offer('Studio photo session', 'Studio rental included.', tarifStudio),
     ];
 
 const jsonLd = {
@@ -65,12 +68,12 @@ const jsonLd = {
       alternateName: 'Eterna by Roxane',
       slogan: 'Quietly observe what matters most',
       description: fr
-        ? "Photographe de couple et de famille basée sur la Côte d'Azur, entre Monaco et Menton. Photographie documentaire, discrète, inspirée de la pellicule."
-        : 'Couple and family photographer based on the French Riviera, between Monaco and Menton. Documentary, discreet, film-inspired photography.',
+        ? "Photographe de couple, de famille et de portrait basée sur la Côte d'Azur, entre Monaco et Menton. Photographie documentaire, discrète, inspirée de la pellicule."
+        : 'Couple, family and portrait photographer based on the French Riviera, between Monaco and Menton. Documentary, discreet, film-inspired photography.',
       url,
       logo: `${site}/apple-touch-icon.png`,
       image,
-      priceRange: '350 € – 500 €',
+      priceRange: fr ? `${tarifHoraire} € – ${tarifStudio} € de l'heure` : `${tarifHoraire} € – ${tarifStudio} € per hour`,
       currenciesAccepted: 'EUR',
       address: { '@type': 'PostalAddress', addressRegion: "Provence-Alpes-Côte d'Azur", addressCountry: 'FR' },
       areaServed,
@@ -84,8 +87,8 @@ const jsonLd = {
         areaServed: ['MC', 'FR', 'IT'],
       },
       knowsAbout: fr
-        ? ['Photographie de couple', 'Photographie de famille', 'Photographie documentaire']
-        : ['Couple photography', 'Family photography', 'Documentary photography'],
+        ? ['Photographie de couple', 'Photographie de famille', 'Photographie de portrait', 'Photographie documentaire']
+        : ['Couple photography', 'Family photography', 'Portrait photography', 'Documentary photography'],
       founder: {
         '@type': 'Person', '@id': `${site}/#roxane`, name: 'Roxane',
         jobTitle: fr ? 'Photographe' : 'Photographer', knowsLanguage: ['fr', 'en'],

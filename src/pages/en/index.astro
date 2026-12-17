@@ -5,7 +5,7 @@ import CarteGalerie from '../../components/CarteGalerie.astro';
 import logo from '../../assets/eterna-logo.svg?raw';
 import logomark from '../../assets/eterna-logomark.svg?raw';
 import { galeries, heroPhotos } from '../../data/galeries';
-import { prixHeure } from '../../data/tarifs';
+import { prixHeure, tarifStudio, photosParHeure, delaiSemaines, kmOfferts, prixKm } from '../../data/tarifs';
 const brand = "Eterna";
 const tagline = "Quietly observe what matters most";
 ---
@@ -75,11 +75,12 @@ const tagline = "Quietly observe what matters most";
         <div class="presta-card tarif-card">
           <p class="presta-section-label">One rate</p>
           <p class="tarif-prix">{prixHeure('en')}</p>
-          <p class="presta-price-note">Couple, family or solo: the same price.</p>
+          <p class="presta-price-note">Couple, family or solo: the same price.<br />In the studio: {tarifStudio}&nbsp;€ per hour, studio rental included.</p>
           <p class="presta-section-label">What you receive</p>
           <ul class="presta-includes">
-            <li>High-resolution files, in a private gallery</li>
-            <li>Travel included up to 40&nbsp;km</li>
+            <li>{photosParHeure} photos per hour of session, in high resolution</li>
+            <li>Delivered within {delaiSemaines} weeks, in a private gallery</li>
+            <li>Travel included up to {kmOfferts}&nbsp;km, then {prixKm.toFixed(2)}&nbsp;€ per kilometre</li>
           </ul>
           <p class="presta-section-label">How it works</p>
           <ol class="etapes">

@@ -91,6 +91,10 @@ const tagline = 'Quietly observe what matters most';
       // Menu sur fond clair dès qu'on quitte la grande photo du haut (pages qui en ont une)
       const nav  = document.getElementById('nav');
       const hero = document.querySelector('.hero');
+      // Hauteur du menu fixe (--nav-h), pour coller la barre de retour des galeries juste en dessous
+      const setNavH = () => { if (nav) document.documentElement.style.setProperty('--nav-h', `${nav.offsetHeight}px`); };
+      setNavH();
+      window.addEventListener('resize', setNavH);
       if (nav && hero) {
         new IntersectionObserver(
           ([e]) => nav.classList.toggle('nav--solid', !e.isIntersecting),

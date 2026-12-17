@@ -39,9 +39,17 @@ const autres = [1, 2, 3].map((k) => galeries[(i0 + k) % galeries.length]);
   alternates={{ fr: `/galeries/${g.slug}/`, en: `/en/galleries/${g.slug}/` }}
   image={partage.src} solidNav>
 
-  <main class="gal">
+  <main class="gal-page">
+    <!-- Barre collée sous le menu : revenir aux galeries sans remonter tout en haut -->
+    <div class="gal-bar">
+      <div class="gal-bar-in">
+        <a href={home + '#portfolio'} class="gal-back">← {t.back}</a>
+        <span class="gal-bar-nom">{g.nom}</span>
+      </div>
+    </div>
+
+    <div class="gal">
     <header class="gal-head">
-      <a href={home + '#portfolio'} class="gal-back">← {t.back}</a>
       <p class="presta-kicker">{t.kicker}</p>
       <h1 class="title">{g.nom}</h1>
     </header>
@@ -70,6 +78,7 @@ const autres = [1, 2, 3].map((k) => galeries[(i0 + k) % galeries.length]);
         {autres.map((a) => <CarteGalerie galerie={a} lang={lang} />)}
       </div>
     </section>
+    </div>
   </main>
 
   <dialog class="lb" aria-label={g.nom}>

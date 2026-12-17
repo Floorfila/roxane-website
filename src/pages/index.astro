@@ -5,7 +5,7 @@ import CarteGalerie from '../components/CarteGalerie.astro';
 import logo from '../assets/eterna-logo.svg?raw';
 import logomark from '../assets/eterna-logomark.svg?raw';
 import { galeries, heroPhotos } from '../data/galeries';
-import { prixHeure } from '../data/tarifs';
+import { prixHeure, tarifStudio, photosParHeure, delaiSemaines, kmOfferts, prixKm } from '../data/tarifs';
 const brand = "Eterna";
 const tagline = "Quietly observe what matters most";
 ---
@@ -75,11 +75,12 @@ const tagline = "Quietly observe what matters most";
         <div class="presta-card tarif-card">
           <p class="presta-section-label">Un seul tarif</p>
           <p class="tarif-prix">{prixHeure('fr')}</p>
-          <p class="presta-price-note">Couple, famille ou solo&nbsp;: le même prix.</p>
+          <p class="presta-price-note">Couple, famille ou solo&nbsp;: le même prix.<br />En studio&nbsp;: {tarifStudio}&nbsp;€ de l'heure, location du studio comprise.</p>
           <p class="presta-section-label">Ce que vous recevez</p>
           <ul class="presta-includes">
-            <li>Fichiers en haute résolution, sur une galerie privée</li>
-            <li>Déplacement offert jusqu'à 40&nbsp;km</li>
+            <li>{photosParHeure} photos par heure de séance, en haute résolution</li>
+            <li>Livrées sous {delaiSemaines} semaines, sur une galerie privée</li>
+            <li>Déplacement offert jusqu'à {kmOfferts}&nbsp;km, puis {prixKm.toFixed(2).replace('.', ',')}&nbsp;€ par kilomètre</li>
           </ul>
           <p class="presta-section-label">Comment ça se passe</p>
           <ol class="etapes">
