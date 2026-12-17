@@ -88,7 +88,10 @@
   }
   .what { font-size: 31px; font-weight: 400; letter-spacing: 0.04em; line-height: 1.3; }
   .price { font-size: 36px; font-weight: 400; letter-spacing: 0.04em; white-space: nowrap; }
-  .price small { font-size: 26px; font-weight: 300; letter-spacing: 0.02em; color: var(--sand); margin-right: 8px; }
+  .tag {
+    font-family: var(--mono); font-size: 23px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--sand); white-space: nowrap;
+  }
   .details { grid-column: 1 / -1; list-style: none; margin-top: 2px; }
   .details li {
     font-family: var(--mono); font-size: 27px; letter-spacing: 0.01em; line-height: 1.4;
@@ -116,55 +119,51 @@
   <header>
     <div class="logo">{{logo}}</div>
     <p class="byline">by Roxane</p>
-    <p class="kicker">Tarifs 2026</p>
+    <p class="kicker">Tarifs 2027</p>
   </header>
 
   <main>
     <section class="card">
-      <p class="label">Couple</p>
-      <h2 class="title">À deux</h2>
-      <p class="desc">Votre complicité, votre amour, dans un lieu qui vous ressemble.</p>
+      <p class="label">Couple · Famille · Solo</p>
+      <h2 class="title">Les séances</h2>
       <div class="row">
-        <p class="what">1 heure</p>
-        <p class="price">350 €</p>
+        <p class="what">À deux</p>
+        <p class="tag">Couple</p>
         <ul class="details">
-          <li>30 photos minimum choisies et livrées</li>
+          <li>Votre complicité, votre amour, dans un lieu qui vous ressemble</li>
         </ul>
       </div>
       <div class="row">
-        <p class="what">2 heures</p>
-        <p class="price">450 €</p>
+        <p class="what">Les vôtres</p>
+        <p class="tag">Famille</p>
         <ul class="details">
-          <li>60 photos minimum choisies et livrées</li>
-          <li>Un cliché choisi par mon regard, imprimé</li>
+          <li>Les rires, le désordre, la tendresse</li>
         </ul>
       </div>
-    </section>
-
-    <section class="card">
-      <p class="label">Famille</p>
-      <h2 class="title">Les vôtres</h2>
-      <p class="desc">Les rires, le désordre, la tendresse. Je vous guide, sans rien figer.</p>
       <div class="row">
-        <p class="what">2 heures</p>
-        <p class="price">500 €</p>
+        <p class="what">À vous</p>
+        <p class="tag">Solo</p>
         <ul class="details">
-          <li>60 photos minimum choisies et livrées</li>
-          <li>Un cliché choisi par mon regard, imprimé</li>
+          <li>Un regard, une lumière, un moment rien qu'à vous</li>
         </ul>
       </div>
     </section>
 
     <section class="card">
-      <p class="label">Mariage</p>
-      <h2 class="title">Pour toujours</h2>
-      <p class="desc">Votre journée comme vous la vivez, dans toute sa vérité.</p>
+      <p class="label">Un seul tarif</p>
+      <h2 class="title">À l'heure</h2>
       <div class="row">
-        <p class="what">La journée entière</p>
-        <p class="price"><small>dès</small>2 200 €</p>
+        <p class="what">L'heure de séance</p>
+        <p class="price">150 €</p>
         <ul class="details">
-          <li>Un cliché choisi par mon regard, imprimé</li>
-          <li>Livraison sous 6 à 8 semaines</li>
+          <li>Couple, famille ou solo : le même prix</li>
+        </ul>
+      </div>
+      <div class="row">
+        <p class="what">L'heure en studio</p>
+        <p class="price">230 €</p>
+        <ul class="details">
+          <li>Location du studio comprise</li>
         </ul>
       </div>
     </section>
@@ -173,7 +172,8 @@
       <p class="label">Toujours inclus</p>
       <ul>
         <li>Un échange via WhatsApp ou en visio, pour poser l'intention</li>
-        <li>Les fichiers en haute résolution, sur une galerie privée</li>
+        <li>20 photos par heure, en haute résolution</li>
+        <li>Livrées sous 3 semaines, sur une galerie privée</li>
         <li>{{deplacement}}</li>
       </ul>
     </section>
