@@ -227,7 +227,7 @@ svg { display: block; }
 #prestations, #services { background: var(--sand); }
 .presta-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 2rem;
 }
 .presta-card {
@@ -235,18 +235,13 @@ svg { display: block; }
   padding: 2.75rem 2.5rem;
   display: flex; flex-direction: column; gap: 1.5rem;
 }
-/* Entre tablette et grand écran : 2 colonnes, le mariage pleine largeur en dessous */
-@media (max-width: 1200px) {
-  .presta-grid { grid-template-columns: 1fr 1fr; }
-  .presta-card:last-child { grid-column: 1 / -1; }
-}
 .presta-title {
   font-family: var(--sans);
   font-size: clamp(1.6rem, 2.4vw, 2.2rem);
   font-weight: 300; text-transform: uppercase;
   letter-spacing: 0.08em; color: var(--ink);
 }
-/* Catégorie au-dessus du nom de la prestation (À deux, Les vôtres, Pour toujours) */
+/* Catégorie au-dessus du nom de la prestation (À deux, Les vôtres) */
 .presta-kicker {
   display: block;
   font-family: var(--mono);

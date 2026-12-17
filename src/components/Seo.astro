@@ -39,13 +39,11 @@ const offers = fr
       offer('Séance couple — 1 heure', '30 photos minimum choisies et livrées, galerie privée.', 350),
       offer('Séance couple — 2 heures', '60 photos minimum choisies et livrées, un cliché imprimé.', 450),
       offer('Séance famille — 2 heures', '60 photos minimum choisies et livrées, un cliché imprimé.', 500),
-      offer('Reportage de mariage', 'Reportage complet de la journée, galerie privée, livraison sous 6 à 8 semaines, un cliché imprimé.', 2200, true),
     ]
   : [
       offer('Couple session — 1 hour', '30 photos minimum, chosen and delivered, in a private gallery.', 350),
       offer('Couple session — 2 hours', '60 photos minimum, chosen and delivered, one printed photograph.', 450),
       offer('Family session — 2 hours', '60 photos minimum, chosen and delivered, one printed photograph.', 500),
-      offer('Wedding photography', 'Full-day coverage, private gallery, delivery within 6 to 8 weeks, one printed photograph.', 2200, true),
     ];
 
 const jsonLd = {
@@ -66,12 +64,12 @@ const jsonLd = {
       alternateName: 'Eterna by Roxane',
       slogan: 'Quietly observe what matters most',
       description: fr
-        ? "Photographe de mariage, de couple et de famille basée sur la Côte d'Azur, entre Monaco et Menton. Reportage documentaire, discret, inspiré de la pellicule."
-        : 'Wedding, couple and family photographer based on the French Riviera, between Monaco and Menton. Documentary, discreet, film-inspired photography.',
+        ? "Photographe de couple et de famille basée sur la Côte d'Azur, entre Monaco et Menton. Photographie documentaire, discrète, inspirée de la pellicule."
+        : 'Couple and family photographer based on the French Riviera, between Monaco and Menton. Documentary, discreet, film-inspired photography.',
       url,
       logo: `${site}/apple-touch-icon.png`,
       image,
-      priceRange: '350 € – 2 200 €+',
+      priceRange: '350 € – 500 €',
       currenciesAccepted: 'EUR',
       address: { '@type': 'PostalAddress', addressRegion: "Provence-Alpes-Côte d'Azur", addressCountry: 'FR' },
       areaServed,
@@ -85,8 +83,8 @@ const jsonLd = {
         areaServed: ['MC', 'FR', 'IT'],
       },
       knowsAbout: fr
-        ? ['Photographie de mariage', 'Photographie de couple', 'Photographie de famille', 'Reportage documentaire']
-        : ['Wedding photography', 'Couple photography', 'Family photography', 'Documentary photography'],
+        ? ['Photographie de couple', 'Photographie de famille', 'Photographie documentaire']
+        : ['Couple photography', 'Family photography', 'Documentary photography'],
       founder: {
         '@type': 'Person', '@id': `${site}/#roxane`, name: 'Roxane',
         jobTitle: fr ? 'Photographe' : 'Photographer', knowsLanguage: ['fr', 'en'],
